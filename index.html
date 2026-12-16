@@ -1,132 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Milkus</title>
+<meta name="theme-color" content="#101318">
+<meta name="description" content="Личная страница Milkus — обо мне, моих интересах и проектах.">
+<title>Milkus — личная страница</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg1: #040a10;
-    --bg2: #0a1d2b;
-    --card: rgba(255,255,255,.05);
-    --card-hover: rgba(255,255,255,.12);
-    --text: #f4f5ff;
-    --muted: #8aa6bd;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    background: linear-gradient(160deg, var(--bg1), var(--bg2)) fixed;
-    color: var(--text);
-    font-family: "Manrope", system-ui, sans-serif;
-    display: flex;
-    justify-content: center;
-    padding: 56px 20px;
-  }
-  body::before {
-    content: ""; position: fixed; inset: -40px; z-index: -1;
-    background: linear-gradient(rgba(4,10,16,.78), rgba(4,10,16,.92)), url("avatar.jpg") center / cover;
-    filter: blur(28px) saturate(1.2);
-  }
-  main { width: 100%; max-width: 440px; text-align: center; }
-  .avatar {
-    width: 112px; height: 112px;
-    border-radius: 50%;
-    margin: 0 auto 20px;
-    display: block;
-    object-fit: cover;
-    border: 3px solid rgba(91,184,255,.55);
-    box-shadow: 0 0 34px rgba(60,150,255,.4);
-  }
-  h1 { font-size: 30px; font-weight: 800; margin: 0 0 28px; min-height: 1.3em; }
-  .caret {
-    display: inline-block; width: 3px; height: 1em;
-    background: #5bb8ff; margin-left: 4px; vertical-align: -0.12em;
-    animation: blink 1s steps(1) infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-  p.bio { margin: 0 0 32px; color: var(--muted); font-size: 16px; line-height: 1.5; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  a.link {
-    display: flex; align-items: center; gap: 14px;
-    padding: 12px 16px;
-    background: var(--card);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 18px;
-    color: var(--text);
-    text-decoration: none;
-    text-align: left;
-    font-weight: 600; font-size: 17px;
-    backdrop-filter: blur(8px);
-    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
-  }
-  a.link .icon {
-    width: 42px; height: 42px; flex: none;
-    border-radius: 12px;
-    display: grid; place-items: center;
-    font-weight: 800; font-size: 18px; color: #fff;
-  }
-  a.link:hover, a.link:focus-visible {
-    background: var(--card-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(0,0,0,.3);
-    outline: none;
-  }
-  a.link:focus-visible { box-shadow: 0 0 0 3px rgba(91,184,255,.7); }
-  a.link small { font-weight: 400; font-size: 14px; color: var(--muted); margin-left: 6px; }
-  .steam { background: linear-gradient(135deg,#2a475e,#1b6a9c); }
-  .github { background: linear-gradient(135deg,#444c56,#22272e); }
-  .discord { background: linear-gradient(135deg,#5865f2,#7983f5); }
-  .spotify { background: linear-gradient(135deg,#1db954,#168f40); }
-  @media (prefers-reduced-motion: reduce) { a.link { transition: none; } .caret { animation: none; } }
+:root{color-scheme:dark;--bg:#101318;--panel:#171c23;--panel2:#1b222b;--line:rgba(190,210,230,.11);--text:#edf2f7;--muted:#8995a4;--blue:#70bfff;--blue2:#3d91d2;--max:980px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse at 50% -18%,rgba(69,145,199,.12),transparent 44%),linear-gradient(180deg,#10151c 0%,#101318 48%,#0d1117 100%);color:var(--text);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate;overflow-x:hidden}
+/* Layered, slow-moving light: atmospheric but intentionally restrained. */
+.background-fx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.background-fx:before{content:"";position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");background-size:180px 180px;mix-blend-mode:soft-light}
+.background-fx:after{content:"";position:absolute;inset:-1px;background:radial-gradient(ellipse at 50% 38%,transparent 24%,rgba(3,8,14,.17) 72%,rgba(2,6,11,.48) 120%)}
+.glow{position:absolute;border-radius:50%;filter:blur(105px);will-change:transform;mix-blend-mode:screen}
+.glow-a{width:min(58vw,760px);height:min(58vw,760px);min-width:420px;min-height:420px;left:-15%;top:-34%;opacity:.27;background:radial-gradient(circle,rgba(66,151,210,.68) 0%,rgba(40,112,164,.28) 42%,transparent 72%);animation:drift-a 30s ease-in-out infinite alternate}
+.glow-b{width:min(48vw,620px);height:min(48vw,620px);min-width:340px;min-height:340px;right:-18%;top:18%;opacity:.19;background:radial-gradient(circle,rgba(42,112,160,.62) 0%,rgba(27,76,116,.22) 46%,transparent 72%);animation:drift-b 36s ease-in-out infinite alternate}
+.glow-c{width:min(44vw,560px);height:min(44vw,560px);min-width:320px;min-height:320px;left:18%;bottom:-48%;opacity:.14;background:radial-gradient(circle,rgba(49,119,164,.58) 0%,rgba(24,68,101,.18) 48%,transparent 74%);animation:drift-c 34s ease-in-out infinite alternate}
+@keyframes drift-a{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(8vw,7vh,0) scale(1.12)}}
+@keyframes drift-b{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7vw,10vh,0) scale(1.14)}}
+@keyframes drift-c{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5vw,-8vh,0) scale(1.1)}}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto;position:relative;z-index:1}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:-.06em;font-size:19px}.brand span{color:var(--blue)}.nav-note,.eyebrow,.meta,.tag{font-family:"DM Mono",monospace;text-transform:uppercase;letter-spacing:.11em;font-size:11px;color:var(--muted)}.nav-note{display:flex;align-items:center;gap:9px}.dot{width:7px;height:7px;background:#72d6a0;border-radius:50%;box-shadow:0 0 12px #72d6a066}
+.hero{padding:86px 0 62px;display:grid;grid-template-columns:1fr 250px;gap:52px;align-items:center}.eyebrow{color:var(--blue);margin:0 0 18px}.hero h1{font-size:clamp(48px,8vw,82px);line-height:.98;letter-spacing:-.075em;margin:0 0 22px;font-weight:800}.hero h1 .caret{color:var(--blue);animation:blink 1s steps(2) infinite}.lead{max-width:570px;color:#aab5c2;line-height:1.8;font-size:16px;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 17px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:700;transition:.2s}.btn.primary{background:var(--blue);color:#0b1520;border-color:var(--blue)}.btn:hover{transform:translateY(-2px);border-color:#70bfff88}.portrait{position:relative;width:220px;justify-self:end}.portrait:before{content:"";position:absolute;inset:-12px;border:1px solid rgba(112,191,255,.22);border-radius:22px;transform:rotate(4deg)}.portrait img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:17px;border:1px solid rgba(112,191,255,.3);display:block;box-shadow:0 20px 70px #0008}.portrait-label{display:flex;justify-content:space-between;margin-top:14px;font:10px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.section{padding:28px 0 58px}.section-head{display:flex;align-items:center;gap:16px;margin-bottom:20px}.section-head h2{font-size:14px;letter-spacing:.02em;margin:0;font-weight:700}.section-head .eyebrow{margin:0}.section-head:after{content:"";height:1px;background:var(--line);flex:1}.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:15px;padding:24px}.card p{color:#aab5c2;line-height:1.8;font-size:14px;margin:0}.facts{display:grid;gap:15px}.fact{display:flex;justify-content:space-between;gap:12px;font-size:13px}.fact span:first-child{color:var(--muted)}.fact span:last-child{font-weight:600;text-align:right}.links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.link-card{min-height:100px;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:13px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s,background .2s}.link-card:hover{transform:translateY(-4px);border-color:rgba(112,191,255,.45);background:var(--panel2)}.link-top{display:flex;align-items:center;justify-content:space-between}.link-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(112,191,255,.1);color:var(--blue);font-size:12px;font-weight:800}.arrow{color:#657384;font-size:16px}.link-name{font-size:14px;font-weight:700}.link-sub{font-size:11px;color:var(--muted);margin-top:3px}.projects{display:grid;grid-template-columns:1fr 1fr;gap:12px}.project{padding:20px;border:1px solid var(--line);border-radius:13px;background:var(--panel);display:flex;gap:15px;align-items:flex-start}.project-mark{width:38px;height:38px;flex:none;border-radius:11px;background:rgba(112,191,255,.1);display:grid;place-items:center;color:var(--blue);font-size:17px}.project h3{margin:1px 0 6px;font-size:14px}.project p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.tag{font-size:9px;padding:5px 7px;border:1px solid var(--line);border-radius:5px;letter-spacing:.06em}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:10px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.bg-picker{position:fixed;z-index:5;right:22px;bottom:20px;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(190,210,230,.16);border-radius:999px;background:rgba(19,24,31,.82);backdrop-filter:blur(14px);box-shadow:0 12px 40px #0005}
+.bg-picker-label{font:9px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;padding:0 5px}
+.bg-choice{width:25px;height:25px;border:1px solid rgba(255,255,255,.2);border-radius:50%;padding:0;cursor:pointer;position:relative;transition:transform .2s,border-color .2s}
+.bg-choice:hover{transform:translateY(-2px) scale(1.06)}.bg-choice[aria-pressed="true"]{border:2px solid #d9efff;box-shadow:0 0 0 3px rgba(112,191,255,.2)}
+.bg-choice[data-choice="mist"]{background:radial-gradient(circle at 65% 30%,#5f9ac2,#202c39 65%,#11151b)}
+.bg-choice[data-choice="grid"]{background-color:#111820;background-image:linear-gradient(#426b87 1px,transparent 1px),linear-gradient(90deg,#426b87 1px,transparent 1px);background-size:6px 6px}
+.bg-choice[data-choice="clean"]{background:linear-gradient(145deg,#454f5b,#111419 70%)}
+@keyframes blink{50%{opacity:0}}@media(max-width:700px){.bg-picker{right:12px;bottom:12px}.hero{padding:62px 0 45px;grid-template-columns:1fr;gap:35px}.portrait{width:150px;justify-self:start;grid-row:1}.hero-copy{grid-row:2}.hero h1{font-size:60px}.about-grid{grid-template-columns:1fr}.links{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.nav-note{font-size:9px}}@media(max-width:420px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:52px}.card{padding:19px}footer{font-size:9px}}@media(max-width:700px){.glow{filter:blur(85px)}.glow-a{left:-48%;top:-22%}.glow-b{right:-48%;top:28%}.glow-c{left:-8%;bottom:-38%}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-  <img class="avatar" src="avatar.jpg" alt="Аватар Milkus">
-  <h1 id="nick" aria-label="Milkus">Milkus</h1>
-
-  <ul>
-    <!-- Замени href на свои ссылки. Строки можно копировать или удалять -->
-    <li><a class="link" target="_blank" rel="noopener" href="https://steamcommunity.com/profiles/76561199204923344/"><span class="icon steam">S</span><span>Steam</span></a></li>
-    <li><a class="link" href="#" id="discord" title="Скопировать ник"><span class="icon discord">D</span><span>Discord <small id="dc-hint">fox_1</small></span></a></li>
-    <li><a class="link" target="_blank" rel="noopener" href="https://github.com/Fox355"><span class="icon github">G</span><span>GitHub</span></a></li>
-    <li><a class="link" target="_blank" rel="noopener" href="https://open.spotify.com/user/31yf7r4trziymuznj3syai473joa"><span class="icon spotify">S</span><span>Spotify</span></a></li>
-  </ul>
+<div class="background-fx" aria-hidden="true"><span class="glow glow-a"></span><span class="glow glow-b"></span><span class="glow glow-c"></span></div>
+<div class="wrap">
+<nav><a class="brand" href="#top">M<span>.</span></a><div class="nav-note"><i class="dot"></i> PERSONAL SPACE</div></nav>
+<main id="top">
+<section class="hero">
+<div class="hero-copy"><p class="eyebrow">// HELLO, I'M</p><h1 id="nick">Milkus<span class="caret">_</span></h1><p class="lead">Привет! Я Milkus — он же Milkusik или JustGreatMilk. Играю, рисую и иногда пишу код. Это моя небольшая страница обо всём, что мне нравится.</p><div class="hero-actions"><a class="btn primary" href="#links">Мои ссылки <span>↗</span></a><a class="btn" href="#about">Обо мне <span>↓</span></a></div></div>
+<div class="portrait"><img src="avatar.jpg" alt="Аватар Milkus"><div class="portrait-label"><span>PROFILE / 001</span><span>MK—01</span></div></div>
+</section>
+<section class="section" id="about"><div class="section-head"><p class="eyebrow">01 / INTRO</p><h2>Немного обо мне</h2></div><div class="about-grid"><div class="card"><p>Привет! Я Milkus, Milkusik или JustGreatMilk — называй как удобнее. В основном играю в Dota 2 на позиции поддержки. Знаю C++ и Python, уже написал несколько собственных проектов. Самый масштабный из них — Discord-бот, полностью написанный на Python. Ещё увлекаюсь рисованием: в жизни предпочитаю чёрные карандаши, а за ПК — пиксель-арт.</p></div><div class="card facts"><div class="fact"><span>Никнеймы</span><span>Milkus · Milkusik · JustGreatMilk</span></div><div class="fact"><span>Игры</span><span>Dota 2 · Support</span></div><div class="fact"><span>Интересы</span><span>Игры · Рисование · Немного кода</span></div><div class="fact"><span>Сейчас</span><span>Скорее всего, на диване</span></div></div></div></section>
+<section class="section" id="links"><div class="section-head"><p class="eyebrow">02 / FIND ME</p><h2>Где меня найти</h2></div><div class="links">
+<a class="link-card" target="_blank" rel="noopener" href="https://steamcommunity.com/profiles/76561199204923344/"><div class="link-top"><span class="link-icon">S</span><span class="arrow">↗</span></div><div><div class="link-name">Steam</div><div class="link-sub">Игровой профиль</div></div></a>
+<a class="link-card" href="#" id="discord" title="Скопировать Discord"><div class="link-top"><span class="link-icon">D</span><span class="arrow">⧉</span></div><div><div class="link-name">Discord</div><div class="link-sub" id="dc-hint">fox_1 · нажми, чтобы скопировать</div></div></a>
+<a class="link-card" target="_blank" rel="noopener" href="https://github.com/Fox355"><div class="link-top"><span class="link-icon">G</span><span class="arrow">↗</span></div><div><div class="link-name">GitHub</div><div class="link-sub">Мои проекты и код</div></div></a>
+<a class="link-card" target="_blank" rel="noopener" href="https://open.spotify.com/user/31yf7r4trziymuznj3syai473joa"><div class="link-top"><span class="link-icon">♪</span><span class="arrow">↗</span></div><div><div class="link-name">Spotify</div><div class="link-sub">Музыка</div></div></a>
+</div></section>
+<section class="section" id="projects"><div class="section-head"><p class="eyebrow">03 / WORK IN PROGRESS</p><h2>Проекты и интересы</h2></div><div class="projects"><article class="project"><div class="project-mark">⌘</div><div><h3>Game development</h3><p>Эксперименты с разработкой игр и механиками.</p><div class="tags"><span class="tag">GODOT</span><span class="tag">PYTHON</span><span class="tag">GAMING</span></div></div></article><article class="project"><div class="project-mark">⌁</div><div><h3>Personal website</h3><p>Просто сайт обо мне.</p><div class="tags"><span class="tag">HTML</span><span class="tag">DESIGN</span></div></div></article></div></section>
 </main>
+<footer><span>© <span id="year"></span> MILKUS</span><span>BUILT WITH CURIOSITY <span style="color:var(--blue)">✦</span></span></footer>
+</div>
 <script>
-  // Печатающийся ник. Поменяй текст в NICK, если нужно
-  const NICK = "Milkus";
-  const el = document.getElementById("nick");
-  const caret = '<span class="caret" aria-hidden="true"></span>';
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) {
-    el.innerHTML = NICK + caret;
-  } else {
-    let i = 0;
-    el.innerHTML = caret;
-    setTimeout(function type() {
-      i++;
-      el.innerHTML = NICK.slice(0, i) + caret;
-      if (i < NICK.length) setTimeout(type, 140 + Math.random() * 120);
-    }, 500);
-  }
-
-  // Discord: по клику копируется ник
-  const dc = document.getElementById("discord");
-  const hint = document.getElementById("dc-hint");
-  dc.addEventListener("click", function (e) {
-    e.preventDefault();
-    const done = function () {
-      hint.textContent = "скопировано!";
-      setTimeout(function () { hint.textContent = "fox_1"; }, 1600);
-    };
-    if (navigator.clipboard) navigator.clipboard.writeText("fox_1").then(done, done);
-    else done();
-  });
+const nick='Milkus', el=document.getElementById('nick'), reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced){let i=0;el.innerHTML='<span class="caret">_</span>';function type(){i++;el.innerHTML=nick.slice(0,i)+'<span class="caret">_</span>';if(i<nick.length)setTimeout(type,105+Math.random()*75)}setTimeout(type,350)}
+document.getElementById('year').textContent=new Date().getFullYear();
+const dc=document.getElementById('discord'),hint=document.getElementById('dc-hint');dc.addEventListener('click',async e=>{e.preventDefault();try{await navigator.clipboard.writeText('fox_1');hint.textContent='Скопировано!'}catch{hint.textContent='Discord: fox_1'}setTimeout(()=>hint.textContent='fox_1 · нажми, чтобы скопировать',1800)});
 </script>
-</body>
-</html>
+</body></html>
